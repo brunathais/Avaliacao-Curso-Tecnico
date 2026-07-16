@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FINANCE</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>FINANCE</h1>
+      <p>Cadastre despesas simples e veja a soma dos gastos salvos no PostgreSQL.</p>
+
+      <form id="expense-form" class="create">
+        <label for="nome">Nome da despesa</label>
+        <input type="text" name="nome" id="nome" placeholder="Digite o nome da despesa" required>
+
+        <label for="valor">Valor da despesa</label>
+        <input type="number" name="valor" id="valor" placeholder="Digite o valor da despesa" min="0.01" step="0.01" required>
+
+        <label for="data">Data da despesa</label>
+        <input type="date" name="data" id="data">
+
+        <label for="forma_pagamento">Forma de pagamento</label>
+        <input type="text" name="forma_pagamento" id="forma_pagamento" placeholder="Digite a forma de pagamento">
+
+        <label for="categoria">Categoria</label>
+        <select name="categoria" id="categoria" required>
+          <option value="alimentacao">Alimentação</option>
+          <option value="transporte">Transporte</option>
+          <option value="moradia">Moradia</option>
+          <option value="saude">Saúde</option>
+          <option value="educacao">Educação</option>
+          <option value="lazer">Lazer</option>
+          <option value="outros">Outros</option>
+        </select>
+
+        <button type="submit">Salvar despesa</button>
+      </form>
+
+      <p id="message" class="message" role="status"></p>
+    </section>
+
+    <section class="card summary">
+      <h2>Soma dos gastos</h2>
+      <strong id="total">R$ 0,00</strong>
+    </section>
+
+    <section class="card">
+      <h2>Despesas cadastradas</h2>
+      <ul id="expenses-list" class="expenses-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
